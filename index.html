@@ -1,0 +1,341 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="中小企業主管領導特質研究問卷"><title>中小企業主管領導特質 Q-Sort 調查問卷</title></head><body><div id="leadership-qsort-preview">
+  <style>
+    #leadership-qsort-preview {
+      --page: #f4f1e8;
+      --paper: #fffdf8;
+      --green: #143f35;
+      --green-2: #205848;
+      --gold: #ead07e;
+      --ink: #222c27;
+      --muted: #63716a;
+      --line: #cbd4ce;
+      --soft: #e8eee8;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+    #leadership-qsort-preview * { box-sizing: border-box; }
+    #leadership-qsort-preview .site { max-width: 1140px; margin: 0 auto; padding: 0 28px 48px; }
+    #leadership-qsort-preview .topbar { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    #leadership-qsort-preview .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .02em; }
+    #leadership-qsort-preview .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--green); color: var(--paper); font-weight: 800; font-size: 17px; }
+    #leadership-qsort-preview button, #leadership-qsort-preview select, #leadership-qsort-preview input, #leadership-qsort-preview textarea { font: inherit; }
+    #leadership-qsort-preview .text-toggle { border: 1px solid #aebbb3; border-radius: 12px; background: var(--paper); color: var(--ink); padding: 10px 16px; min-height: 44px; font-weight: 650; }
+    #leadership-qsort-preview .hero { position: relative; isolation: isolate; overflow: hidden; margin: 24px 0 30px; border-radius: 22px; padding: 30px 36px 34px; color: var(--paper); background: var(--green); }
+    #leadership-qsort-preview .hero:after { content: ""; position: absolute; z-index: -1; width: 300px; height: 300px; right: 18px; top: -55px; border-radius: 50%; opacity: .22; background: repeating-radial-gradient(circle at center, transparent 0 15px, #668579 16px 17px); }
+    #leadership-qsort-preview .eyebrow { margin: 0 0 10px; color: var(--gold); font-size: .9em; font-weight: 800; letter-spacing: .12em; }
+    #leadership-qsort-preview h1 { max-width: 720px; margin: 0; font-size: clamp(2rem, 4.3vw, 3.2rem); line-height: 1.25; letter-spacing: .015em; }
+    #leadership-qsort-preview .hero-copy { max-width: 740px; margin: 13px 0 0; color: #f2f5ef; font-size: 1.08em; }
+    #leadership-qsort-preview .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    #leadership-qsort-preview .meta-pill { padding: 5px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-size: .88em; color: #f7f5eb; }
+    #leadership-qsort-preview .main { max-width: 980px; margin: 0 auto; }
+    #leadership-qsort-preview .progress-wrap { margin: 0 0 24px; }
+    #leadership-qsort-preview .progress-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; font-size: .92em; color: var(--muted); }
+    #leadership-qsort-preview .progress-track { height: 8px; overflow: hidden; border-radius: 999px; background: #d9dfd7; }
+    #leadership-qsort-preview .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green-2); transition: width .2s ease; }
+    #leadership-qsort-preview .screen { background: transparent; }
+    #leadership-qsort-preview .section-head { margin: 0 0 18px; }
+    #leadership-qsort-preview .section-head h2 { margin: 0; color: var(--green); font-size: 1.7em; line-height: 1.35; }
+    #leadership-qsort-preview .section-head p { margin: 6px 0 0; color: var(--muted); }
+    #leadership-qsort-preview .ethics { border-left: 5px solid var(--green-2); padding: 18px 22px; margin: 20px 0; background: rgba(255,253,248,.72); }
+    #leadership-qsort-preview .ethics h3 { margin: 0 0 8px; color: var(--green); font-size: 1.1em; }
+    #leadership-qsort-preview .ethics p { margin: 7px 0; }
+    #leadership-qsort-preview .note { color: var(--muted); font-size: .92em; }
+    #leadership-qsort-preview .notice { padding: 13px 16px; background: #e8eee8; border-radius: 12px; color: #33473d; }
+    #leadership-qsort-preview .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+    #leadership-qsort-preview .field { display: flex; flex-direction: column; gap: 6px; }
+    #leadership-qsort-preview .field label, #leadership-qsort-preview .legend { font-weight: 700; }
+    #leadership-qsort-preview select, #leadership-qsort-preview input[type="text"], #leadership-qsort-preview textarea { width: 100%; min-height: 48px; border: 1px solid #aebbb3; border-radius: 10px; padding: 10px 13px; background: var(--paper); color: var(--ink); }
+    #leadership-qsort-preview textarea { min-height: 108px; resize: vertical; }
+    #leadership-qsort-preview .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    #leadership-qsort-preview .choice { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 14px; border: 1px solid #b8c5bd; border-radius: 12px; background: var(--paper); }
+    #leadership-qsort-preview .choice input { width: 18px; height: 18px; accent-color: var(--green); }
+    #leadership-qsort-preview .trait-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #leadership-qsort-preview .trait { display: grid; grid-template-columns: 44px 1fr; gap: 11px; align-items: start; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(255,253,248,.58); }
+    #leadership-qsort-preview .trait-code { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--paper); background: var(--green); font-weight: 800; }
+    #leadership-qsort-preview .trait h3 { margin: 0; font-size: 1em; }
+    #leadership-qsort-preview .trait p { margin: 4px 0 0; color: var(--muted); font-size: .93em; }
+    #leadership-qsort-preview .custom-box { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,253,248,.75); }
+    #leadership-qsort-preview .custom-box > label { display: flex; align-items: center; gap: 10px; font-weight: 750; }
+    #leadership-qsort-preview .custom-box input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--green); }
+    #leadership-qsort-preview .custom-fields { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 12px; }
+    #leadership-qsort-preview .qsort-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; align-items: start; }
+    #leadership-qsort-preview .qsort-group { min-width: 0; padding-top: 12px; border-top: 4px solid var(--green); }
+    #leadership-qsort-preview .qsort-group:nth-child(2) { border-color: #47725d; }
+    #leadership-qsort-preview .qsort-group:nth-child(3) { border-color: #9a9c72; }
+    #leadership-qsort-preview .qsort-group:nth-child(4) { border-color: #b6a579; }
+    #leadership-qsort-preview .qsort-group h3 { margin: 0; font-size: .99em; line-height: 1.35; }
+    #leadership-qsort-preview .score { display: inline-block; margin-left: 5px; color: var(--muted); font-weight: 600; }
+    #leadership-qsort-preview .qsort-count { margin: 4px 0 10px; color: var(--muted); font-size: .88em; }
+    #leadership-qsort-preview .rank-field { margin: 8px 0; }
+    #leadership-qsort-preview .rank-field label { display: block; margin-bottom: 3px; font-size: .88em; font-weight: 650; }
+    #leadership-qsort-preview .rank-field select { min-height: 42px; padding: 7px 9px; }
+    #leadership-qsort-preview .qsort-status { margin: 14px 0 0; padding: 10px 13px; border-radius: 10px; background: #e7eee8; color: #294b3b; }
+    #leadership-qsort-preview .qsort-status[data-invalid="true"] { background: #f6e8df; color: #783a28; }
+    #leadership-qsort-preview .question-stack { display: grid; gap: 18px; }
+    #leadership-qsort-preview .question-block { display: grid; gap: 7px; }
+    #leadership-qsort-preview .question-block label { font-weight: 700; }
+    #leadership-qsort-preview .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+    #leadership-qsort-preview .btn { min-height: 48px; border-radius: 12px; padding: 10px 22px; font-weight: 750; }
+    #leadership-qsort-preview .btn-primary { border: 1px solid var(--green); color: var(--paper); background: var(--green); }
+    #leadership-qsort-preview .btn-secondary { border: 1px solid #9ead9f; color: var(--green); background: var(--paper); }
+    #leadership-qsort-preview .btn:focus-visible, #leadership-qsort-preview select:focus-visible, #leadership-qsort-preview input:focus-visible, #leadership-qsort-preview textarea:focus-visible { outline: 3px solid #9b7b26; outline-offset: 2px; }
+    #leadership-qsort-preview .alert { min-height: 24px; margin-top: 10px; color: #873b29; font-weight: 650; }
+    #leadership-qsort-preview .footer-note { margin: 26px 0 0; color: var(--muted); font-size: .9em; }
+    #leadership-qsort-preview .complete { padding: 28px; border-radius: 18px; background: var(--paper); text-align: center; }
+    #leadership-qsort-preview .complete h2 { margin: 0; color: var(--green); }
+    #leadership-qsort-preview .complete p { margin: 10px 0 0; }
+    @media (max-width: 760px) {
+      #leadership-qsort-preview .site { padding: 0 17px 32px; }
+      #leadership-qsort-preview .topbar { min-height: 66px; }
+      #leadership-qsort-preview .hero { padding: 24px 22px 27px; margin-top: 18px; }
+      #leadership-qsort-preview .field-grid, #leadership-qsort-preview .trait-grid { grid-template-columns: 1fr; }
+      #leadership-qsort-preview .qsort-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+      #leadership-qsort-preview .custom-fields { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      #leadership-qsort-preview .brand { font-size: .91em; }
+      #leadership-qsort-preview .brand-mark { width: 38px; height: 38px; }
+      #leadership-qsort-preview .text-toggle { padding: 8px 10px; font-size: .9em; }
+      #leadership-qsort-preview .qsort-grid { grid-template-columns: 1fr; }
+      #leadership-qsort-preview .actions { align-items: stretch; }
+      #leadership-qsort-preview .actions button { flex: 1; padding-inline: 12px; }
+    }
+  </style>
+  <div class="site">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">研</span><span>中小企業主管領導特質</span></div>
+      <button class="text-toggle cursor-interaction" id="qsort-text-toggle" type="button" aria-pressed="false">放大文字</button>
+    </header>
+    <section class="hero" aria-labelledby="qsort-title">
+      <p class="eyebrow">研究問卷　・　不記名填答</p>
+      <h1 id="qsort-title">中小企業主管，<br>重視怎樣的領導特質？</h1>
+      <p class="hero-copy">透過特質排序，了解理想領導期待與工作現場的實際感受。</p>
+      <div class="hero-meta"><span class="meta-pill">Q-Sort 排序</span><span class="meta-pill">兩情境分開作答</span></div>
+    </section>
+    <main class="main">
+      <div class="progress-wrap" id="qsort-progress-wrap" hidden>
+        <div class="progress-label"><span id="qsort-step-label">填答進度</span><span id="qsort-step-count"></span></div>
+        <div class="progress-track" role="progressbar" aria-label="問卷填答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="qsort-progress-fill"></div></div>
+      </div>
+      <div id="qsort-screen" class="screen" aria-live="polite"></div>
+      <p class="footer-note">本問卷為研究用途，答案將送至研究者私人試算表保存。</p>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("leadership-qsort-preview");
+      if (!root) return;
+      const screen = root.querySelector("#qsort-screen");
+      const progressWrap = root.querySelector("#qsort-progress-wrap");
+      const progressFill = root.querySelector("#qsort-progress-fill");
+      const progressTrack = root.querySelector(".progress-track");
+      const progressLabel = root.querySelector("#qsort-step-label");
+      const progressCount = root.querySelector("#qsort-step-count");
+      const textToggle = root.querySelector("#qsort-text-toggle");
+      const traits = [
+        ["A","願景引領（靈性領導）","傳達組織未來的發展方向與核心價值，使同仁清楚了解工作之高層次意義與共同努力目標。"],
+        ["B","信心信念（靈性領導）","對目標之達成抱持堅定信念，面對常態變局或困境時能維持正向積極態度，並能持續激勵團隊。"],
+        ["C","無私關懷（靈性領導）","以真誠、同理與尊重對待同仁，在同仁面臨挫折、困難或失誤時給予支持與包容，營造心理安全感。"],
+        ["D","公平與尊重（常態管理）","依合理且可說明的標準處理各項工作事務與資源分配，並以平等、尊重之態度對待每位員工。"],
+        ["E","授權與支持（常態管理）","給予員工適當的工作自主決策與執行空間，並主動提供執行任務所需之資源與後援。"],
+        ["F","培育發展（常態管理）","透過工作指導、即時回饋與學習機會之提供，持續協助員工提升專業能力及規劃個人職涯發展。"],
+        ["G","專業與擔當（常態管理）","展現專業素養與業務判斷力以解決工作問題，面對重大決策或管理後果能勇於承擔責任而不推諉。"],
+        ["H","鼓勵創新（常態管理）","主動聆聽同仁提出之新想法與改善建議，提供合理的試錯空間，鼓勵突破既有工作思維。"],
+        ["I","明確獎懲（常態管理）","事先清楚說明績效表現標準、考核機制及相對應之獎懲原則，並依約定與制度公正執行。"],
+        ["J","績效要求（常態管理）","高度重視工作目標與業務成果之達成，清楚說明工作指標，並定期追蹤工作進度與產出品質。"],
+        ["K","自訂空白卡","由您自填一項特質名稱與具體定義；啟用 K 時，須捨棄一項 A～J 預設特質。"]
+      ];
+      const positions = [[1,2],[3,4,5],[6,7,8],[9,10]];
+      const sessionLabels = {
+        ideal: ["最看重／核心特質","高度看重","次要考量","相對不看重"],
+        actual: ["展現最顯著","經常展現","偶爾展現","最少／未展現"]
+      };
+      const SUBMISSION_ENDPOINT = "https://script.google.com/macros/s/AKfycbzUsIj1FP3LRUR5IuvY009Gp8Kn0EW2XCRQ1vGs7LSAjbkJqyg3DOJPI_BQAbmmJ6iz/exec";
+      const state = { step: 0, useK: false, customName: "", customDefinition: "", answers: {}, qsort: { ideal: {}, actual: {} }, submitting: false, submitted: false };
+      const steps = ["填答說明","基本資料","特質卡片","理想領導期待","知覺實際領導","質性補充與訪談"];
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+      const updateProgress = () => {
+        const active = state.step > 0 && state.step < 6;
+        progressWrap.hidden = !active;
+        if (!active) return;
+        const percent = Math.round((state.step / 5) * 100);
+        progressFill.style.width = percent + "%";
+        progressTrack.setAttribute("aria-valuenow", String(percent));
+        progressLabel.textContent = steps[state.step];
+        progressCount.textContent = "第 " + state.step + " / 5 步";
+      };
+      const nav = (prev, next, nextLabel = "下一步") => `
+        <div class="alert" role="alert" id="qsort-alert"></div>
+        <div class="actions">
+          <button class="btn btn-secondary cursor-interaction" type="button" data-action="back" ${prev ? "" : "hidden"}>上一步</button>
+          <button class="btn btn-primary cursor-interaction" type="button" data-action="next">${nextLabel}</button>
+        </div>`;
+      const heading = (title, copy) => `<div class="section-head"><h2>${title}</h2><p>${copy}</p></div>`;
+      const renderIntro = () => `
+        ${heading("填答說明與學術倫理聲明","開始前請先閱讀研究說明。")}
+        <div class="ethics"><h3>研究目的與資料用途</h3>
+          <p>本問卷旨在了解中小企業主管與同仁對於「領導特質」之重視優先次序與工作現場實際感受。</p>
+          <p>本問卷不要求填寫姓名；但部分基本資料與文字回答仍可能間接識別個人，請勿填入公司名稱、人名或其他可識別個人資訊。資料僅供碩士學位論文整體統計與學術分析，不涉及個人考評，並由研究者妥善保管。</p>
+        </div>
+        <p>問卷包含 10 項預設特質與 1 張自訂空白卡，分為「理想領導期待」與「知覺實際領導」兩個情境。兩情境獨立作答，填寫情境二時無須受情境一排序拘束。</p>
+        <div class="notice"><strong>Q-Sort 配置</strong>　每個情境恰好排序 10 項：+2 分 2 項、+1 分 3 項、0 分 3 項、-1 分 2 項。啟用自訂卡 K 時，需從 A～J 捨棄一項；未啟用時，排序 A～J 全部 10 項。</div>
+        ${nav(false,true,"開始填答")}`;
+      const renderBasics = () => `
+        ${heading("壹、受訪者基本資料","請選擇最符合您的選項。")}
+        <div class="field-grid">
+          <div class="field"><label for="role">填答身分</label><select id="role"><option value="">請選擇</option><option>員工（一般同仁／非管理職）</option><option>主管（具團隊管理與督導職責）</option></select></div>
+          <div class="field"><label for="age">年齡世代</label><select id="age"><option value="">請選擇</option><option>30 歲以下（青年世代）</option><option>31～50 歲（中生代）</option><option>51 歲以上（資深世代）</option></select></div>
+          <div class="field"><label for="tenure">在現職企業年資</label><select id="tenure"><option value="">請選擇</option><option>未滿 1 年</option><option>1～3 年</option><option>3～5 年</option><option>5 年以上</option></select></div>
+          <div class="field"><label for="industry">所屬產業類別</label><select id="industry"><option value="">請選擇</option><option>製造業</option><option>批發零售／流通</option><option>資訊軟體／科技</option><option>專業服務／金融</option><option>其他</option></select></div>
+        </div>
+        <div class="field" id="industry-other-wrap" hidden style="margin-top:14px"><label for="industry-other">請填寫其他產業</label><input id="industry-other" type="text" autocomplete="off"></div>
+        ${nav(true,true)}`;
+      const renderTraits = () => `
+        ${heading("貳、領導特質卡片參照表","請先閱讀各項操作性定義，後續排序時以代號作答。")}
+        <div class="trait-grid">${traits.slice(0,10).map(([code,name,desc])=>`<article class="trait"><span class="trait-code">${code}</span><div><h3>${name}</h3><p>${desc}</p></div></article>`).join("")}</div>
+        <div class="custom-box"><label><input id="use-k" type="checkbox" ${state.useK?"checked":""}> 使用自訂空白卡 K</label>
+          <p class="note">如果上述特質不足以代表您最看重或實際感受到的領導特質，可自行填寫一項。啟用 K 後，排序時需捨棄一項 A～J。</p>
+          <div class="custom-fields" id="custom-fields" ${state.useK?"":"hidden"}>
+            <div class="field"><label for="custom-name">自訂特質名稱</label><input id="custom-name" type="text" value="${escapeHtml(state.customName)}"></div>
+            <div class="field"><label for="custom-definition">具體定義說明</label><input id="custom-definition" type="text" value="${escapeHtml(state.customDefinition)}"></div>
+          </div>
+        </div>
+        ${nav(true,true)}`;
+      const renderQsort = (kind) => {
+        const ideal = kind === "ideal";
+        const labels = sessionLabels[kind];
+        const title = ideal ? "參、情境一：理想領導期待" : "肆、情境二：知覺實際領導";
+        const copy = ideal ? "請拋開現狀，思考一位理想的中小企業主管應具備哪些領導特質。" : "請依工作現場真實觀察填答。員工評估直屬主管，主管請客觀自評。此情境與理想排序分開作答。";
+        const count = Object.values(state.qsort[kind]).filter(Boolean).length;
+        const choices = traits.slice(0,state.useK?11:10).map(([code,name])=>{
+          const visibleName=code==="K"&&state.customName.trim()?state.customName:name;
+          return `<option value="${code}">${code}　${escapeHtml(visibleName)}</option>`;
+        }).join("");
+        return `${heading(title,copy)}
+          <div class="notice">每個代號只能使用一次。請依每層格數完成 10 個順位；啟用 K 時可選 K，並捨棄一項預設特質。</div>
+          <div class="qsort-grid">${positions.map((ranks,group)=>`<section class="qsort-group" aria-label="${labels[group]}"><h3>${labels[group]} <span class="score">(${[2,1,0,-1][group]>0?"+":""}${[2,1,0,-1][group]} 分)</span></h3><p class="qsort-count">填入 ${ranks.length} 項</p>${ranks.map(rank=>`<div class="rank-field"><label for="${kind}-${rank}">順位 ${rank}</label><select id="${kind}-${rank}" data-qsort="${kind}" data-rank="${rank}"><option value="">選擇特質代號</option>${choices}</select></div>`).join("")}</section>`).join("")}</div>
+          <p class="qsort-status" id="${kind}-status" aria-live="polite">已完成 ${count} / 10 項</p>
+          ${nav(true,true)}`;
+      };
+      const renderReflection = () => `
+        ${heading("伍、質性補充與後續訪談意願","可補充排序背後的想法與工作現場經驗。")}
+        <div class="question-stack">
+          <div class="question-block"><label for="ideal-reason">請簡述您將順位 1 與順位 2 列為最理想領導特質的核心原因。</label><textarea id="ideal-reason"></textarea></div>
+          <div class="question-block" id="custom-reason-wrap" ${state.useK?"":"hidden"}><label for="custom-reason">若填寫了自訂空白卡 K，請說明預設特質無法涵蓋此項目的原因。</label><textarea id="custom-reason"></textarea></div>
+          <div class="question-block"><label for="actual-impact">實際工作現場中，主管展現最顯著的特質，曾對團隊合作或工作氣氛造成什麼具體影響？</label><textarea id="actual-impact"></textarea></div>
+          <div class="question-block"><label for="ideal-gap">目前工作現場的實際展現與理想期待落差最大的特質是哪一項？為什麼？</label><textarea id="ideal-gap"></textarea></div>
+          <fieldset style="border:0;padding:0;margin:0"><legend class="legend">您是否願意接受第二階段 20～30 分鐘深度訪談？</legend><p class="note">可採線上或實體進行。若願意，聯絡資料會另存於不同的私人試算表管理，不與問卷答案共用欄位。</p><div class="choice-row"><label class="choice"><input type="radio" name="interview" value="yes">願意</label><label class="choice"><input type="radio" name="interview" value="no">目前暫無意願</label></div></fieldset>
+          <div id="interview-contact" class="field-grid" hidden><div class="field"><label for="interview-name">姓名／暱稱</label><input id="interview-name" type="text" autocomplete="off"></div><div class="field"><label for="interview-detail">聯絡電話／Email</label><input id="interview-detail" type="text" autocomplete="off"></div></div>
+        </div>
+        ${nav(true,true,"送出問卷")}`;
+      const renderComplete = () => `<div class="complete"><p class="eyebrow" style="color:#8b7025">問卷已送出</p><h2>感謝您的填答</h2><p>您的問卷回覆已送出。訪談聯絡資料另存於研究者私人試算表，與問卷答案分開管理。</p><div style="margin-top:20px"><button class="btn btn-secondary cursor-interaction" type="button" data-action="restart">回到填答說明</button></div></div>`;
+      const render = () => {
+        updateProgress();
+        if (state.step===0) screen.innerHTML=renderIntro();
+        else if (state.step===1) screen.innerHTML=renderBasics();
+        else if (state.step===2) screen.innerHTML=renderTraits();
+        else if (state.step===3) screen.innerHTML=renderQsort("ideal");
+        else if (state.step===4) screen.innerHTML=renderQsort("actual");
+        else if (state.step===5) screen.innerHTML=renderReflection();
+        else screen.innerHTML=renderComplete();
+        bindScreen();
+        restoreScreen();
+      };
+      const captureScreen = () => screen.querySelectorAll("input,select,textarea").forEach((el) => {
+        const key=el.id||el.name;
+        if(!key||key==="use-k")return;
+        if(el.type==="radio"){if(el.checked)state.answers[key]=el.value;}
+        else if(el.type==="checkbox")state.answers[key]=el.checked;
+        else state.answers[key]=el.value;
+      });
+      const restoreScreen = () => {
+        screen.querySelectorAll("input,select,textarea").forEach((el) => {
+          const key=el.id||el.name;
+          if(!key||key==="use-k")return;
+          if(el.type==="radio")el.checked=state.answers[key]===el.value;
+          else if(el.type==="checkbox")el.checked=Boolean(state.answers[key]);
+          else if(Object.prototype.hasOwnProperty.call(state.answers,key))el.value=state.answers[key];
+        });
+        const industry=screen.querySelector("#industry");
+        if(industry)screen.querySelector("#industry-other-wrap").hidden=industry.value!=="其他";
+        const interview=screen.querySelector('input[name="interview"]:checked');
+        if(interview)screen.querySelector("#interview-contact").hidden=interview.value!=="yes";
+      };
+      const submitResponse = async () => {
+        captureScreen();
+        const interview = state.answers.interview === "yes";
+        const name = String(state.answers["interview-name"] || "").trim();
+        const detail = String(state.answers["interview-detail"] || "").trim();
+        if (interview && (!name || !detail)) {
+          const alert = screen.querySelector("#qsort-alert");
+          alert.textContent = "若願意接受訪談，請填寫姓名／暱稱與聯絡方式；若不願意，請選擇「目前暫無意願」。";
+          return;
+        }
+        const payload = {
+          type: "qsort-response",
+          response: {
+            answers: Object.fromEntries(Object.entries(state.answers).filter(([key]) => !["interview-name", "interview-detail"].includes(key))),
+            ideal: state.qsort.ideal,
+            actual: state.qsort.actual,
+            customTrait: state.useK ? { name: state.customName, definition: state.customDefinition } : null,
+            interviewContact: interview ? { name, detail } : null
+          }
+        };
+        const button = screen.querySelector('[data-action="next"]');
+        const alert = screen.querySelector("#qsort-alert");
+        button.disabled = true;
+        button.textContent = "送出中…";
+        try {
+          await fetch(SUBMISSION_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+          state.submitted = true;
+          state.step = 6;
+          render();
+          screen.querySelector("h2")?.focus?.();
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = "重新送出";
+          alert.textContent = "目前無法連線送出，請檢查網路後再試一次。";
+        }
+      };
+      const bindScreen = () => {
+        screen.querySelectorAll('[data-action="next"]').forEach(btn=>btn.addEventListener("click",()=>{
+          if (state.step===5) { submitResponse(); return; }
+          captureScreen();
+          const alert = screen.querySelector("#qsort-alert");
+          if (state.step===1) {
+            const required=["role","age","tenure","industry"];
+            if(required.some(id=>!screen.querySelector("#"+id)?.value)){alert.textContent="請完成所有基本資料欄位。";return;}
+            if(screen.querySelector("#industry")?.value==="其他"&&!screen.querySelector("#industry-other")?.value.trim()){alert.textContent="請填寫其他產業類別。";return;}
+          }
+          if(state.step===2&&state.useK&&(!state.customName.trim()||!state.customDefinition.trim())){alert.textContent="請填寫自訂特質名稱與具體定義。";return;}
+          if(state.step===3||state.step===4){const kind=state.step===3?"ideal":"actual";const vals=Object.values(state.qsort[kind]);if(vals.length!==10||vals.some(v=>!v)){alert.textContent="請填滿全部 10 個順位。";return;}if(new Set(vals).size!==10){alert.textContent="每個代號只能填一次，請調整重複項目。";return;}}
+          state.step+=1;render();screen.querySelector("h2, .complete h2")?.focus?.();
+        }));
+        screen.querySelectorAll('[data-action="back"]').forEach(btn=>btn.addEventListener("click",()=>{captureScreen();state.step=Math.max(0,state.step-1);render();}));
+        screen.querySelector('[data-action="restart"]')?.addEventListener("click",()=>{state.step=0;state.answers={};state.qsort={ideal:{},actual:{}};render();});
+        screen.querySelector("#industry")?.addEventListener("change",(e)=>{const wrap=screen.querySelector("#industry-other-wrap");wrap.hidden=e.target.value!=="其他";});
+        screen.querySelector("#use-k")?.addEventListener("change",(e)=>{state.useK=e.target.checked;screen.querySelector("#custom-fields").hidden=!state.useK;});
+        screen.querySelector("#custom-name")?.addEventListener("input",(e)=>state.customName=e.target.value);
+        screen.querySelector("#custom-definition")?.addEventListener("input",(e)=>state.customDefinition=e.target.value);
+        screen.querySelectorAll("select[data-qsort]").forEach(sel=>sel.addEventListener("change",()=>{
+          const kind=sel.dataset.qsort, rank=sel.dataset.rank;
+          if(sel.value) state.qsort[kind][rank]=sel.value; else delete state.qsort[kind][rank];
+          const values=Object.values(state.qsort[kind]);
+          const duplicates=values.length!==new Set(values).size;
+          const status=screen.querySelector("#"+kind+"-status");
+          status.dataset.invalid=String(duplicates);
+          status.textContent=duplicates?"有重複代號，請調整後繼續。":"已完成 "+values.filter(Boolean).length+" / 10 項";
+        }));
+        screen.querySelectorAll('input[name="interview"]').forEach(input=>input.addEventListener("change",()=>{screen.querySelector("#interview-contact").hidden=input.value!=="yes";}));
+      };
+      textToggle.addEventListener("click",()=>{const enlarged=textToggle.getAttribute("aria-pressed")!=="true";textToggle.setAttribute("aria-pressed",String(enlarged));textToggle.textContent=enlarged?"一般文字":"放大文字";root.style.fontSize=enlarged?"18px":"16px";});
+      render();
+    })();
+  </script>
+</div>
+</body></html>
